@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notification WebSocket Test Client</title>
+  </head>
+  <body>
+    <h1>Notification WebSocket Test Client</h1>
+    <pre id="log"></pre>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+      const userId = '2b9341bd-77a7-48c9-bd9a-83f9e61da1f0';
+      const log = (message) => {
+        document.getElementById('log').textContent += `${message}\n`;
+      };
+      const socket = io('http://localhost:3000/notifications');
+      socket.on('connect', () => {
+        log(`connected: ${socket.id}`);
+        socket.emit('subscribe', { userId }, (response) => log(JSON.stringify(response)));
+      });
+      socket.on('notification', (payload) => log(JSON.stringify(payload, null, 2)));
+    </script>
+  </body>
+</html>
